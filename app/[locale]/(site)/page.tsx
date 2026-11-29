@@ -171,7 +171,7 @@ export default async function HomePage() {
             <div className="community__illustration" aria-hidden="true">
               <article className="post-mock">
                 <header className="post-mock__head">
-                  <span className="post-mock__avatar">A</span>
+                  <span className="post-mock__avatar">:)</span>
                   <span className="post-mock__meta">
                     <span className="post-mock__name" />
                     <span className="post-mock__time" />
