@@ -15,7 +15,6 @@ import {
   MessageIcon,
   PenIcon,
   SparkleIcon,
-  UserPlusIcon,
 } from "@/components/ui/icons";
 import "@/styles/pages/home.css";
 
@@ -99,11 +98,9 @@ export default async function HomePage() {
           </div>
 
           <div className="mission__row">
-          <div/>
+            <div/>
             <div className="mission__content">
-              <h2 className="mission__title">
-                {t("missionTitle")}
-              </h2>
+              <h2 className="mission__title">{t("missionTitle")}</h2>
               <div className="mission__body">
                 <p>{t("missionBody1")}</p>
                 <p>{t("missionBody2")}</p>
@@ -174,15 +171,32 @@ export default async function HomePage() {
             <div className="community__illustration" aria-hidden="true">
               <article className="post-mock">
                 <header className="post-mock__head">
-                  <span className="post-mock__avatar" />
+                  <span className="post-mock__avatar">A</span>
                   <span className="post-mock__meta">
                     <span className="post-mock__name" />
                     <span className="post-mock__time" />
                   </span>
-                  <span className="post-mock__follow">
-                    <UserPlusIcon />
-                  </span>
                 </header>
+
+                <div className="post-mock__photo">
+                  <span className="post-mock__sparkle" aria-hidden="true">
+                    <SparkleIcon />
+                  </span>
+                  <svg
+                    className="post-mock__cloud post-mock__cloud--left"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                  </svg>
+                  <svg
+                    className="post-mock__cloud post-mock__cloud--right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                  </svg>
+                </div>
 
                 <div className="post-mock__body">
                   <span className="post-mock__line" />
