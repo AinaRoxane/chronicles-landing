@@ -6,7 +6,6 @@ import { Link } from "@/i18n/navigation";
 import { loginUrl } from "@/lib/routes";
 import { CtaBand } from "@/components/sections/cta-band";
 import { MetricsBand } from "@/components/sections/metrics-band";
-import { MissionIllustration } from "@/components/sections/mission-illustration";
 import {
   BookIcon,
   GlobeIcon,
@@ -100,8 +99,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mission__row">
-            <MissionIllustration />
-
+          <div/>
             <div className="mission__content">
               <h2 className="mission__title">
                 {t("missionTitle")}
