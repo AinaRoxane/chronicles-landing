@@ -114,7 +114,7 @@
   "Pricing": {
     "title": "Soutiens les créateurs, <hl>à ta manière</hl>.",
     "lead": "Tous les montants sont en <b>Ariary (Ar/MGA)</b>. Que tu souhaites lire à l'heure, acheter un chapitre ou t'abonner, il y a une formule adaptée.",
-    "metricsHourlyValue": "700 Ar",
+    "metricsHourlyValue": "800 Ar",
     "metricsHourlyLabel": "Accès horaire",
     "metricsStandardValue": "300 Ar+",
     "metricsStandardLabel": "Prix standard",
@@ -181,7 +181,7 @@
     "goodToKnow3": "Le crédit bonus offert par Chronicles peut servir à débloquer des chapitres et à louer l'accès à une œuvre. Il ne peut pas servir aux abonnements ni aux soutiens.",
     "goodToKnow4": "La part du créateur est calculée sur le prix payé par le lecteur, hors frais de paiement.",
     "goodToKnow5": "Chronicles est en bêta : les formules et les prix peuvent évoluer. Les changements ne s'appliquent pas aux achats déjà effectués.",
-    "goodToKnow6": "Le montant minimum d'une recharge est de 700 Ar.",
+    "goodToKnow6": "Le montant minimum d'une recharge est de 800 Ar.",
     "ctaTitle": "Prêt à publier\u00a0?",
     "ctaText": "Crée ton compte créateur et commence à publier ton premier chapitre dès aujourd'hui.",
     "ctaButton": "Commencer à publier"
