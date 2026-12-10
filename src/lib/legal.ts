@@ -2,18 +2,83 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 /**
- * Legal documents live in `content/legal/` as French Markdown, so the legal
- * team can edit them without touching code. They are read at build time
- * (the legal routes are statically generated) and rendered by
+ * Legal documents live in `content/` as French Markdown, so the legal team can
+ * edit them without touching code. They are read at build time (every legal
+ * route is statically generated) and rendered by
  * `components/legal/legal-document.tsx`.
+ *
+ * The slug is the public URL segment under `/legal/`, and it matches the links
+ * the documents themselves use (e.g. a doc linking `/legal/conditions-createurs`
+ * resolves to the entry below).
  */
-const LEGAL_DIR = path.join(process.cwd(), "content", "legal");
+const CONTENT_DIR = path.join(process.cwd(), "content");
 
-export type LegalSlug = "conditions" | "donnees";
+type LegalDocument = {
+  /** Folder under `content/`. */
+  dir: "legal" | "creators" | "help";
+  file: string;
+  /** `Legal.*` message keys used for the page title and description. */
+  titleKey: string;
+  descriptionKey: string;
+};
+
+export const LEGAL_DOCUMENTS = {
+  "conditions-utilisation": {
+    dir: "legal",
+    file: "conditions.fr.md",
+    titleKey: "conditionsTitle",
+    descriptionKey: "conditionsDescription",
+  },
+  donnees: {
+    dir: "legal",
+    file: "donnees.fr.md",
+    titleKey: "donneesTitle",
+    descriptionKey: "donneesDescription",
+  },
+  "mentions-legales": {
+    dir: "legal",
+    file: "mentions-legales.fr.md",
+    titleKey: "mentionsTitle",
+    descriptionKey: "mentionsDescription",
+  },
+  confidentialite: {
+    dir: "legal",
+    file: "confidentialite.fr.md",
+    titleKey: "privacyTitle",
+    descriptionKey: "privacyDescription",
+  },
+  "charte-contenu": {
+    dir: "legal",
+    file: "charte-contenu.fr.md",
+    titleKey: "charterTitle",
+    descriptionKey: "charterDescription",
+  },
+  "conditions-createurs": {
+    dir: "creators",
+    file: "conditions-createurs.fr.md",
+    titleKey: "creatorTermsTitle",
+    descriptionKey: "creatorTermsDescription",
+  },
+  "droits-auteur": {
+    dir: "creators",
+    file: "droits-auteur.fr.md",
+    titleKey: "authorRightsTitle",
+    descriptionKey: "authorRightsDescription",
+  },
+  "suppression-compte": {
+    dir: "help",
+    file: "suppression-compte.fr.md",
+    titleKey: "accountDeletionTitle",
+    descriptionKey: "accountDeletionDescription",
+  },
+} as const satisfies Record<string, LegalDocument>;
+
+export type LegalSlug = keyof typeof LEGAL_DOCUMENTS;
 
 /** Load a legal document, without its leading "Version de travail" blockquote. */
 export async function loadLegalDocument(slug: LegalSlug): Promise<string> {
-  const raw = await readFile(path.join(LEGAL_DIR, `${slug}.fr.md`), "utf8");
+  const doc = LEGAL_DOCUMENTS[slug];
+  const raw = await readFile(path.join(CONTENT_DIR, doc.dir, doc.file), "utf8");
   return stripLeadingBlockquote(raw);
 }
 
@@ -62,3 +127,4 @@ export function hasPlaceholders(markdown: string): boolean {
 
   return /\[[^\]\n]+\]/.test(unescaped);
 }
+

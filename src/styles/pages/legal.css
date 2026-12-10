@@ -8,7 +8,7 @@
 
         /* ~70 characters per line, centered in the container. */
         .legal-page__inner {
-            max-width: 70ch;
+            max-width: 95%;
             margin: 0 auto;
         }
 

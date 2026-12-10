@@ -1,11 +1,12 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { socialLinks } from "@/lib/routes";
+import { exploreUrl, feedbackMailto, socialLinks, studioUrl } from "@/lib/routes";
 import { FacebookIcon, TikTokIcon } from "@/components/ui/icons";
 
 export async function Footer() {
   const t = await getTranslations("Footer");
   const common = await getTranslations("Common");
+  const locale = await getLocale();
 
   return (
     <footer className="footer">
@@ -28,19 +29,16 @@ export async function Footer() {
           </div>
 
           <div className="footer__col">
-            <h4>{t("product")}</h4>
+            <h4>{t("chronicles")}</h4>
             <ul>
               <li>
-                <Link href="/#how">{t("howItWorks")}</Link>
+                <a href={exploreUrl(locale)}>{t("explore")}</a>
               </li>
               <li>
-                <Link href="/#communaute">{t("community")}</Link>
+                <a href={studioUrl()}>{t("studio")}</a>
               </li>
               <li>
-                <Link href="/pricing">{t("pricing")}</Link>
-              </li>
-              <li>
-                <Link href="/">{t("explore")}</Link>
+                <Link href="/about">{t("about")}</Link>
               </li>
             </ul>
           </div>
@@ -49,13 +47,50 @@ export async function Footer() {
             <h4>{t("legal")}</h4>
             <ul>
               <li>
-                <Link href="/about">{t("about")}</Link>
+                <Link href="/legal/mentions-legales">{t("mentions")}</Link>
               </li>
               <li>
-                <Link href="/legal/conditions">{t("terms")}</Link>
+                <Link href="/legal/conditions-utilisation">{t("terms")}</Link>
               </li>
               <li>
-                <Link href="/legal/donnees">{t("data")}</Link>
+                <Link href="/legal/confidentialite">{t("privacy")}</Link>
+              </li>
+              <li>
+                <Link href="/legal/charte-contenu">{t("charter")}</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h4>{t("creators")}</h4>
+            <ul>
+              <li>
+                <Link href="/legal/conditions-createurs">{t("creatorTerms")}</Link>
+              </li>
+              <li>
+                <Link href="/legal/droits-auteur">{t("authorRights")}</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h4>{t("help")}</h4>
+            <ul>
+              <li>
+                <a href={feedbackMailto()}>{t("contact")}</a>
+              </li>
+              <li>
+                <Link href="/legal/charte-contenu#5-signaler-un-contenu">
+                  {t("report")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/legal/suppression-compte">{t("deleteAccount")}</Link>
+              </li>
+              <li>
+                <Link href="/legal/confidentialite#11-cookies-et-traceurs">
+                  {t("cookies")}
+                </Link>
               </li>
             </ul>
           </div>

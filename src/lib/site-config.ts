@@ -14,6 +14,15 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_APP_URL ||
     process.env.NEXT_PUBLIC_APP_ORIGIN ||
     "",
+  /**
+   * Chronicles Studio (creator console). It is a separate app; the platform
+   * already exposes it as NEXT_PUBLIC_API_STUDIO_LINK, so that name is accepted
+   * too. Falls back to the reader app origin when unset.
+   */
+  studioUrl:
+    process.env.NEXT_PUBLIC_STUDIO_URL ||
+    process.env.NEXT_PUBLIC_API_STUDIO_LINK ||
+    "",
   feedbackEmail: process.env.FEEDBACK_EMAIL ?? "",
   socials: {
     facebook:

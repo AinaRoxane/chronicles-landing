@@ -11,6 +11,20 @@ export function loginUrl(locale: string): string {
   return `${siteConfig.appUrl}/${short}/auth/login`;
 }
 
+/** Public "Explorer" page of the Chronicles reader app. */
+export function exploreUrl(locale: string): string {
+  const short = locale.split("-")[0];
+  return `${siteConfig.appUrl}/${short}/explore`;
+}
+
+/**
+ * Chronicles Studio (creator console). Falls back to the reader app origin,
+ * where a signed-in creator reaches Studio from their account.
+ */
+export function studioUrl(): string {
+  return siteConfig.studioUrl || siteConfig.appUrl;
+}
+
 /** Feedback mailto link (same destination as the old `data-link="feedback"`). */
 export function feedbackMailto(): string {
   const subject = encodeURIComponent("Feedback — Chronicles MG");

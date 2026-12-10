@@ -38,6 +38,7 @@ Copy `.env.example` to `.env.local` and adjust as needed:
 | --- | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | **Required in production.** Origin of the Chronicles app; every outbound link points to `${appUrl}/{locale}/auth/login` (French: `/fr/auth/login`). `next.config.ts` fails the production build when it is missing. `NEXT_PUBLIC_APP_ORIGIN` is still accepted as a legacy fallback |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3001` | Canonical URL used by `metadataBase` |
+| `NEXT_PUBLIC_STUDIO_URL` | `http://localhost:4000` | Chronicles Studio (creator console) linked from the footer. Optional — falls back to `NEXT_PUBLIC_APP_URL`; `NEXT_PUBLIC_API_STUDIO_LINK` is accepted too |
 | `FEEDBACK_EMAIL` | `hello@roxaina.me` | Destination of the feedback pill (`mailto:`) |
 | `NEXT_PUBLIC_FACEBOOK_URL` | `""` | Facebook link in the footer (`""` keeps `href="#"`) |
 | `NEXT_PUBLIC_TIKTOK_URL` | `""` | TikTok link in the footer (`""` keeps `href="#"`) |
@@ -51,8 +52,15 @@ Copy `.env.example` to `.env.local` and adjust as needed:
 | `/pricing` | `app/[locale]/(site)/pricing/page.tsx` |
 | `/announcement` | `app/[locale]/(site)/announcement/page.tsx` |
 | `/about` | `app/[locale]/(site)/about/page.tsx` |
-| `/legal/conditions` | `app/[locale]/(site)/legal/conditions/page.tsx` (noindex draft) |
-| `/legal/donnees` | `app/[locale]/(site)/legal/donnees/page.tsx` (noindex draft) |
+| `/legal/conditions-utilisation` | `content/legal/conditions.fr.md` (rendered by `LegalPage`) |
+| `/legal/confidentialite` | `content/legal/confidentialite.fr.md` |
+| `/legal/mentions-legales` | `content/legal/mentions-legales.fr.md` |
+| `/legal/charte-contenu` | `content/legal/charte-contenu.fr.md` |
+| `/legal/conditions-createurs` | `content/creators/conditions-createurs.fr.md` |
+| `/legal/droits-auteur` | `content/creators/droits-auteur.fr.md` |
+| `/legal/suppression-compte` | `content/help/suppression-compte.fr.md` |
+| `/legal/donnees` | `content/legal/donnees.fr.md` (not linked from the footer) |
+| `/legal/conditions` | permanent redirect → `/legal/conditions-utilisation` |
 | anything else | French 404 (`(not-found)` group), without header/footer |
 
 All routes are statically generated (`/fr`, `/fr/about`, …). `proxy.ts`
