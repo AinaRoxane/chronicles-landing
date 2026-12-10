@@ -1,0 +1,196 @@
+        /* ============================================================
+       LEGAL — /legal/conditions and /legal/donnees (Markdown documents)
+       ============================================================ */
+        .legal-page {
+            padding-top: calc(var(--header-height) + 4rem);
+            padding-bottom: 6rem;
+        }
+
+        /* ~70 characters per line, centered in the container. */
+        .legal-page__inner {
+            max-width: 70ch;
+            margin: 0 auto;
+        }
+
+        .legal-page__title {
+            font-weight: 900;
+            font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            color: var(--ink);
+            margin-bottom: 1.25rem;
+            scroll-margin-top: calc(var(--header-height) + 1.5rem);
+        }
+
+        /* The "**Chronicles MG… Version bêta 1.0**" line under the title. */
+        .legal-page__body > p:first-of-type {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--gray-600);
+            padding-bottom: 1.25rem;
+            border-bottom: 1.5px solid var(--gray-200);
+            margin-bottom: 2rem;
+        }
+
+        .legal-page__body > p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+
+        .legal-page__body strong {
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        .legal-page__body a {
+            color: var(--blue-700);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .legal-page__body a:hover {
+            color: var(--blue-600);
+        }
+
+        /* ---------- headings ---------- */
+        .legal-page__h2 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: var(--ink);
+            margin-top: 2.75rem;
+            margin-bottom: 0.85rem;
+            padding-top: 1.5rem;
+            border-top: 1.5px solid var(--gray-200);
+            scroll-margin-top: calc(var(--header-height) + 1.5rem);
+        }
+
+        .legal-page__h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            scroll-margin-top: calc(var(--header-height) + 1.5rem);
+        }
+
+        .legal-page__body > h2:first-of-type {
+            margin-top: 2rem;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        /* ---------- lists ---------- */
+        .legal-page__body ul,
+        .legal-page__body ol {
+            margin: 0 0 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        .legal-page__body li {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-page__body ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .legal-page__body ul > li {
+            position: relative;
+            padding-left: 1.35rem;
+        }
+
+        .legal-page__body ul > li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: var(--blue-600);
+        }
+
+        /* ---------- blockquote (kept for any future quoted note) ---------- */
+        .legal-page__body blockquote {
+            margin: 0 0 1.5rem;
+            padding: 0.9rem 1.15rem;
+            border-left: 3px solid var(--blue-600);
+            background: var(--gray-50);
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .legal-page__body blockquote p {
+            margin: 0;
+        }
+
+        /* ---------- tables ---------- */
+        .legal-page__table-wrap {
+            margin: 0 0 1.75rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 14px;
+            background: var(--white);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .legal-page__table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.92rem;
+        }
+
+        .legal-page__table thead th {
+            background: var(--gray-50);
+            text-align: left;
+            padding: 0.8rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gray-600);
+            border-bottom: 1px solid var(--gray-200);
+            white-space: nowrap;
+        }
+
+        .legal-page__table tbody td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-800);
+            line-height: 1.6;
+            vertical-align: top;
+        }
+
+        .legal-page__table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .legal-page__table tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        @media (max-width: 700px) {
+            .legal-page {
+                padding-top: calc(var(--header-height) + 2.5rem);
+            }
+
+            .legal-page__h2 {
+                font-size: 1.15rem;
+                margin-top: 2.25rem;
+            }
+
+            .legal-page__table {
+                min-width: 480px;
+            }
+        }

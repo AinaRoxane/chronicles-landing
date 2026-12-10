@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NotFoundContent } from "@/components/pages/not-found-content";
-import { siteConfig } from "@/lib/site-config";
+import { loginUrl } from "@/lib/routes";
 import "./globals.css";
 import "@/styles/pages/not-found.css";
 
@@ -27,11 +27,11 @@ export default function RootNotFound() {
               Cette <span className="highlight">Page n&apos;existe pas</span>.
             </>
           }
-          subtitle="Le contenu que tu cherches a peut-être été arrachée ou déplacée."
+          subtitle="Le contenu que tu cherches a peut-être été arraché ou déplacé."
           homeLabel="Retour à l'accueil"
           exploreLabel="Explorer les histoires"
           homeHref="/"
-          loginHref={`${siteConfig.appOrigin}/fr/auth/login`}
+          loginHref={loginUrl("fr")}
         />
       </body>
     </html>

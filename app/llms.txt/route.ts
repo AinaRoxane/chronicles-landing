@@ -41,10 +41,10 @@ export function GET() {
   const lines = [
     "# Chronicles MG",
     "",
-    "> Chronicles MG est une plateforme malgache de lecture et de publication de webnovels et webcomics. Les lecteurs découvrent des histoires malagasy, les partagent et soutiennent leurs créateurs ; les auteurs et illustrateurs publient chapitre par chapitre et perçoivent leurs revenus localement (MVola, Orange Money, Airtel Money).",
+    "> Chronicles MG est une plateforme malgache de lecture et de publication de webnovels et webcomics. Les lecteurs découvrent des histoires malagasy, les partagent et soutiennent leurs créateurs ; les créateurs publient chapitre par chapitre et perçoivent leurs revenus localement (MVola, Orange Money, Airtel Money).",
     "",
     "Langue du site : français (fr).",
-    `Application : ${siteConfig.appOrigin}`,
+    `Application : ${siteConfig.appUrl}`,
     "",
     "## Pages",
     "",

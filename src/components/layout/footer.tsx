@@ -52,10 +52,10 @@ export async function Footer() {
                 <Link href="/about">{t("about")}</Link>
               </li>
               <li>
-                <a href="#">{t("terms")}</a>
+                <Link href="/legal/conditions">{t("terms")}</Link>
               </li>
               <li>
-                <a href="#">{t("data")}</a>
+                <Link href="/legal/donnees">{t("data")}</Link>
               </li>
             </ul>
           </div>

@@ -285,6 +285,21 @@ export default async function PricingPage() {
               </table>
             </div>
           </section>
+
+          {/* ===== 5. BON À SAVOIR ===== */}
+          <section className="pricing-section">
+            <div className="pricing-notes">
+              <h2 className="pricing-notes__title">{t("goodToKnowTitle")}</h2>
+              <ul className="pricing-notes__list">
+                <li>{t("goodToKnow1")}</li>
+                <li>{t("goodToKnow2")}</li>
+                <li>{t("goodToKnow3")}</li>
+                <li>{t("goodToKnow4")}</li>
+                <li>{t("goodToKnow5")}</li>
+                <li>{t("goodToKnow6")}</li>
+              </ul>
+            </div>
+          </section>
         </div>
       </section>
 

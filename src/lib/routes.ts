@@ -3,10 +3,12 @@ import { siteConfig } from "./site-config";
 /**
  * Build the external login URL for a given locale.
  * Redirects to the Chronicles application (auth, reader, studio).
+ * The origin always comes from `NEXT_PUBLIC_APP_URL` (see site-config.ts):
+ * a production build without it fails, so no origin is ever hard-coded here.
  */
 export function loginUrl(locale: string): string {
   const short = locale.split("-")[0]; // "mg-MG" -> "mg"
-  return `${siteConfig.appOrigin}/${short}/auth/login`;
+  return `${siteConfig.appUrl}/${short}/auth/login`;
 }
 
 /** Feedback mailto link (same destination as the old `data-link="feedback"`). */

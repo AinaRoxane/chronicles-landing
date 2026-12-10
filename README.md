@@ -21,7 +21,7 @@ npm run dev     # http://localhost:3001
 ```
 
 The dev server runs on **3001** because the Chronicles app itself uses `3000`
-(see `NEXT_PUBLIC_APP_ORIGIN` below).
+(see `NEXT_PUBLIC_APP_URL` below).
 
 ```bash
 npm run build
@@ -36,7 +36,7 @@ Copy `.env.example` to `.env.local` and adjust as needed:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_APP_ORIGIN` | `http://localhost:3000` | Origin of the Chronicles app; login links point to `${origin}/{locale}/auth/login` |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | **Required in production.** Origin of the Chronicles app; every outbound link points to `${appUrl}/{locale}/auth/login` (French: `/fr/auth/login`). `next.config.ts` fails the production build when it is missing. `NEXT_PUBLIC_APP_ORIGIN` is still accepted as a legacy fallback |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3001` | Canonical URL used by `metadataBase` |
 | `FEEDBACK_EMAIL` | `hello@roxaina.me` | Destination of the feedback pill (`mailto:`) |
 | `NEXT_PUBLIC_FACEBOOK_URL` | `""` | Facebook link in the footer (`""` keeps `href="#"`) |
@@ -51,6 +51,8 @@ Copy `.env.example` to `.env.local` and adjust as needed:
 | `/pricing` | `app/[locale]/(site)/pricing/page.tsx` |
 | `/announcement` | `app/[locale]/(site)/announcement/page.tsx` |
 | `/about` | `app/[locale]/(site)/about/page.tsx` |
+| `/legal/conditions` | `app/[locale]/(site)/legal/conditions/page.tsx` (noindex draft) |
+| `/legal/donnees` | `app/[locale]/(site)/legal/donnees/page.tsx` (noindex draft) |
 | anything else | French 404 (`(not-found)` group), without header/footer |
 
 All routes are statically generated (`/fr`, `/fr/about`, …). `proxy.ts`
@@ -107,4 +109,5 @@ proxy.ts
 
 The site needs a Node.js runtime (Vercel or similar) because `proxy.ts` handles
 locale routing. It is **not** compatible with `output: "export"` as-is. Set
-`NEXT_PUBLIC_APP_ORIGIN` to the production app origin before building.
+`NEXT_PUBLIC_APP_URL` to the production app origin before building (the build
+fails loudly when it is missing).
