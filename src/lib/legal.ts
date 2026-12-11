@@ -1,22 +1,22 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { LEGAL_MARKDOWN } from "@/content/legal.generated";
 
 /**
  * Legal documents live in `content/` as French Markdown, so the legal team can
- * edit them without touching code. They are read at build time (every legal
- * route is statically generated) and rendered by
- * `components/legal/legal-document.tsx`.
+ * edit them without touching code.
+ *
+ * They are NOT read from disk at build time: `scripts/build-legal-content.mjs`
+ * bundles them into `src/content/legal.generated.ts` before `next build`, so
+ * prerendering never depends on the process working directory (on Vercel the
+ * cwd during prerender is not the repository root, which made `node:fs` fail
+ * with ENOENT).
  *
  * The slug is the public URL segment under `/legal/`, and it matches the links
  * the documents themselves use (e.g. a doc linking `/legal/conditions-createurs`
  * resolves to the entry below).
  */
-const CONTENT_DIR = path.join(process.cwd(), "content");
-
 type LegalDocument = {
-  /** Folder under `content/`. */
-  dir: "legal" | "creators" | "help";
-  file: string;
+  /** Folder + file under `content/` (without the `.fr.md` extension). */
+  source: string;
   /** `Legal.*` message keys used for the page title and description. */
   titleKey: string;
   descriptionKey: string;
@@ -24,50 +24,37 @@ type LegalDocument = {
 
 export const LEGAL_DOCUMENTS = {
   "conditions-utilisation": {
-    dir: "legal",
-    file: "conditions.fr.md",
+    source: "legal/conditions",
     titleKey: "conditionsTitle",
     descriptionKey: "conditionsDescription",
   },
-  donnees: {
-    dir: "legal",
-    file: "donnees.fr.md",
-    titleKey: "donneesTitle",
-    descriptionKey: "donneesDescription",
-  },
   "mentions-legales": {
-    dir: "legal",
-    file: "mentions-legales.fr.md",
+    source: "legal/mentions-legales",
     titleKey: "mentionsTitle",
     descriptionKey: "mentionsDescription",
   },
   confidentialite: {
-    dir: "legal",
-    file: "confidentialite.fr.md",
+    source: "legal/confidentialite",
     titleKey: "privacyTitle",
     descriptionKey: "privacyDescription",
   },
   "charte-contenu": {
-    dir: "legal",
-    file: "charte-contenu.fr.md",
+    source: "legal/charte-contenu",
     titleKey: "charterTitle",
     descriptionKey: "charterDescription",
   },
   "conditions-createurs": {
-    dir: "creators",
-    file: "conditions-createurs.fr.md",
+    source: "creators/conditions-createurs",
     titleKey: "creatorTermsTitle",
     descriptionKey: "creatorTermsDescription",
   },
   "droits-auteur": {
-    dir: "creators",
-    file: "droits-auteur.fr.md",
+    source: "creators/droits-auteur",
     titleKey: "authorRightsTitle",
     descriptionKey: "authorRightsDescription",
   },
   "suppression-compte": {
-    dir: "help",
-    file: "suppression-compte.fr.md",
+    source: "help/suppression-compte",
     titleKey: "accountDeletionTitle",
     descriptionKey: "accountDeletionDescription",
   },
@@ -76,11 +63,20 @@ export const LEGAL_DOCUMENTS = {
 export type LegalSlug = keyof typeof LEGAL_DOCUMENTS;
 
 /** Load a legal document, without its leading "Version de travail" blockquote. */
-export async function loadLegalDocument(slug: LegalSlug): Promise<string> {
-  const doc = LEGAL_DOCUMENTS[slug];
-  const raw = await readFile(path.join(CONTENT_DIR, doc.dir, doc.file), "utf8");
-  return stripLeadingBlockquote(raw);
+export function loadLegalDocument(slug: LegalSlug): string {
+  const { source } = LEGAL_DOCUMENTS[slug];
+  const markdown = LEGAL_MARKDOWN[source];
+
+  if (!markdown) {
+    throw new Error(
+      `Missing legal document "${source}" for /legal/${slug}: ` +
+        `add content/${source}.fr.md and run "npm run content:build".`,
+    );
+  }
+
+  return stripLeadingBlockquote(markdown);
 }
+
 
 /**
  * Removes the FIRST blockquote of the document (the internal "Version de

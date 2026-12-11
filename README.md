@@ -59,7 +59,7 @@ Copy `.env.example` to `.env.local` and adjust as needed:
 | `/legal/conditions-createurs` | `content/creators/conditions-createurs.fr.md` |
 | `/legal/droits-auteur` | `content/creators/droits-auteur.fr.md` |
 | `/legal/suppression-compte` | `content/help/suppression-compte.fr.md` |
-| `/legal/donnees` | `content/legal/donnees.fr.md` (not linked from the footer) |
+| `/legal/donnees` | permanent redirect → `/legal/confidentialite` (old document retired) |
 | `/legal/conditions` | permanent redirect → `/legal/conditions-utilisation` |
 | anything else | French 404 (`(not-found)` group), without header/footer |
 
@@ -80,6 +80,25 @@ French is the only locale today:
 To add a language later: add the locale to `routing.locales`, create
 `messages/<locale>.json`, and optionally enable it in the header's language
 select (`LANGUAGE_OPTIONS` in `src/components/layout/site-header.tsx`).
+
+## Contenu légal
+
+The legal pages (`/legal/*`) render the Markdown documents stored in
+`content/{legal,creators,help}/*.fr.md` — the Markdown files are the single
+source of truth (a legal editor can change them without touching React).
+
+- `scripts/build-legal-content.mjs` bundles every `*.fr.md` into
+  `src/content/legal.generated.ts` (committed). It runs automatically as
+  `prebuild` / `predev`; run it manually with `npm run content:build` after
+  editing a document.
+- Why a generated module instead of `node:fs`: on some builders (Vercel) the
+  working directory during prerender is not the repository root, so reading
+  `content/` at build time fails with `ENOENT`. The pages now import a string
+  and never touch the filesystem.
+- `src/lib/legal.ts` maps each URL slug to its document (`LEGAL_DOCUMENTS`);
+  `src/components/legal/legal-page.tsx` renders it + builds the metadata.
+- Pages stay `noindex` while the document still contains a square-bracket
+  placeholder (`[À DÉCIDER`, `[adresse`…). Nothing is filled in by code.
 
 ## Styling
 

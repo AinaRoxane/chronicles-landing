@@ -20,7 +20,7 @@ import "@/styles/pages/legal.css";
 export async function legalMetadata(slug: LegalSlug): Promise<Metadata> {
   const t = await getTranslations("Legal");
   const doc = LEGAL_DOCUMENTS[slug];
-  const markdown = await loadLegalDocument(slug);
+  const markdown = loadLegalDocument(slug);
 
   return {
     title: `${t(doc.titleKey)} | ${SITE_NAME}`,
@@ -32,8 +32,8 @@ export async function legalMetadata(slug: LegalSlug): Promise<Metadata> {
 }
 
 /** Renders one legal document inside the shared site chrome. */
-export async function LegalPage({ slug }: { slug: LegalSlug }) {
-  const markdown = await loadLegalDocument(slug);
+export function LegalPage({ slug }: { slug: LegalSlug }) {
+  const markdown = loadLegalDocument(slug);
 
   return (
     <section className="legal-page">

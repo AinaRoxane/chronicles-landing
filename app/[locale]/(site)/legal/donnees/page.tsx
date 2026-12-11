@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
-import { LegalPage, legalMetadata } from "@/components/legal/legal-page";
+import { permanentRedirect } from "next/navigation";
 
-const SLUG = "donnees" as const;
-
-export async function generateMetadata(): Promise<Metadata> {
-  return legalMetadata(SLUG);
-}
-
-export default async function LegalDonneesPage() {
-  return <LegalPage slug={SLUG} />;
+/**
+ * The "Gestion des données" document was replaced by "Politique de
+ * confidentialité" (content/legal/confidentialite.fr.md), so this URL is kept
+ * as a permanent redirect instead of returning a 404 to old links.
+ */
+export default function LegalDonneesRedirectPage() {
+  permanentRedirect("/legal/confidentialite");
 }

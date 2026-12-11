@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
+    "predev": "node scripts/build-legal-content.mjs",
     "build": "next build",
+    "prebuild": "node scripts/build-legal-content.mjs",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "content:build": "node scripts/build-legal-content.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
