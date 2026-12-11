@@ -70,7 +70,8 @@
     "facebook": "Facebook"
   },
   "Home": {
-    "heroTitle": "Le foyer des <hl>histoires malgaches</hl>",
+    "heroTitle": "Le foyer des <hl>histoires <word>malgaches</word></hl>",
+    "heroWordAlt": "malagasy",
     "heroSubtitle": "Publie tes BD et tes romans, chapitre par chapitre. Fais-toi lire, fais-toi payer — et réunis ta communauté. Ou découvre les voix de Madagascar, suis tes créateurs et soutiens-les.",
     "heroWrite": "Je veux écrire",
     "heroRead": "Je veux lire",

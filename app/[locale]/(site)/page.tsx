@@ -16,6 +16,7 @@ import {
   PenIcon,
   SparkleIcon,
 } from "@/components/ui/icons";
+import { TypingWord } from "@/components/ui/typing-word";
 import "@/styles/pages/home.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -51,7 +52,18 @@ export default async function HomePage() {
         </span>
 
         <div className="container">
-          <h1 className="hero__title">{t.rich("heroTitle", { hl: highlight })}</h1>
+          <h1 className="hero__title">
+            {t.rich("heroTitle", {
+              hl: highlight,
+              word: (chunks) => (
+                <TypingWord
+                  className="hero__typing"
+                  first={String(chunks)}
+                  second={t("heroWordAlt")}
+                />
+              ),
+            })}
+          </h1>
           <p className="hero__subtitle">{t("heroSubtitle")}</p>
           <div className="hero__actions">
             <Link href="/creators" className="btn btn--primary">
