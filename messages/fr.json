@@ -132,7 +132,7 @@
     "metricsShareValue": "+2 Amis",
     "metricsShareLabel": "Partage d'accès",
     "hourlyTitle": "Accès horaire",
-    "hourlySubtitle": "Tu veux lire une œuvre précise rapidement ? Loue l'accès complet à une œuvre pour une durée d'une heure. Chaque format a son prix : roman ou BD. Tu peux louer l'un, l'autre, ou les deux. Lecture en streaming uniquement.",
+    "hourlySubtitle": "Tu veux lire une œuvre précise rapidement ? Loue l'accès complet à une œuvre pour une durée d'une heure. Chaque format a son prix : 500 Ar/h pour une œuvre roman, 800 Ar/h pour une œuvre BD. Tu peux louer l'un, l'autre, ou les deux. Lecture en streaming uniquement.",
     "hourlyColFormat": "Format",
     "hourlyColPrice": "Prix lecteur",
     "hourlyColPercent": "Part du créateur",
