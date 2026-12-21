@@ -93,7 +93,7 @@
     line-height: 1;
 }
 
-/* ---------- Hero — copy left, illustration right ---------- */
+/* ---------- Hero — illustration as section background + frosted copy ---------- */
 .hero {
     min-height: 460px;
     position: relative;
@@ -101,7 +101,11 @@
     display: flex;
     align-items: center;
     padding: 36px 0 70px;
-    background: var(--paper);
+    background-color: var(--paper);
+    background-image: url("/images/home/hero-banner.png");
+    background-repeat: no-repeat;
+    background-position: right -2% center;
+    background-size: min(80%, 880px) auto;
 }
 
 .hero::before {
@@ -125,22 +129,15 @@
 }
 
 .hero-copy {
+    position: relative;
+    z-index: 1;
     max-width: 760px;
-}
-
-.hero-art {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hero-art img {
-    width: 100%;
-    max-width: none;
-    height: auto;
-    display: block;
-    transform: scale(1.16);
-    transform-origin: center;
+    /* The negative margin keeps the text column at its original width while
+       the frosted backdrop extends slightly around it. */
+    margin: -24px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .hero h1 {
@@ -1052,25 +1049,17 @@
 
 @media (max-width: 800px) {
 
-    /* Hero stacks: illustration FIRST, copy below, centered */
+    /* Hero stacks: illustration stays as the top background, copy below, centered */
+    .hero {
+        background-position: center top;
+        background-size: min(100%, 880px) auto;
+    }
+
     .hero-grid {
         grid-template-columns: 1fr;
         gap: 22px;
     }
 
-    .hero-art {
-        order: -1;
-        justify-content: center;
-        margin-left: calc(0px - var(--edge));
-        margin-right: calc(0px - var(--edge));
-    }
-
-    .hero-art img {
-        width: 100%;
-        max-width: 640px;
-        margin: 0 auto;
-        transform: none;
-    }
 
     .steps-section {
         padding: 108px 0 128px;
@@ -1121,7 +1110,7 @@
 
 @media (max-width: 650px) {
     .hero {
-        padding: 24px 0 64px;
+        padding: calc(min(75.4vw, 483px) + 24px) 0 64px;
         min-height: auto;
     }
 

@@ -81,14 +81,6 @@ export default async function HomePage() {
               <span>{t("heroValue4")}</span>
             </p>
           </div>
-          <div className="hero-art">
-            <img
-              src="/images/home/hero-banner.png"
-              alt={t("heroImageAlt")}
-              width={1444}
-              height={1089}
-            />
-          </div>
         </div>
       </section>
 
