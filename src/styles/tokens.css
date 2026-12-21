@@ -14,7 +14,7 @@
             --white: #ffffff;
             --radius: 12px;
             --max-width: 1100px;
-            --header-height: 64px;
+            --header-height: 76px;
             --gutter: 14px;
 
             --ink: #15140F;
@@ -28,10 +28,47 @@
         /* ============================================================
        SMALL-PHONE TOKENS
        ============================================================ */
+        @media (max-width: 650px) {
+            :root {
+                --header-height: 66px;
+            }
+        }
+
         @media (max-width: 480px) {
             :root {
                 --shadow-sm: 3px 3px 0 var(--ink);
                 --shadow-md: 5px 5px 0 var(--ink);
                 --shadow-lg: 7px 7px 0 var(--ink);
+            }
+        }
+
+        /* ============================================================
+       NEW HOME + SHARED CHROME THEME (scoped, does not touch the
+       legacy root tokens used by the not-yet-redesigned pages)
+       ============================================================ */
+        .home-page,
+        .header,
+        .footer {
+            --blue: #1447e6;
+            --blue-deep: #0c2c91;
+            --ink: #101522;
+            --muted: #5c6473;
+            --paper: #fff;
+            --mist: #eef3ff;
+            --line: #dce3f1;
+            --yellow: #f4c95d;
+            --serif: Georgia, "Times New Roman", serif;
+            --sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+            --display: var(--font-manrope), "DM Sans", sans-serif;
+            --edge: clamp(22px, 6vw, 92px);
+            --max: 1240px;
+        }
+
+        @media (max-width: 650px) {
+
+            .home-page,
+            .header,
+            .footer {
+                --edge: 20px;
             }
         }

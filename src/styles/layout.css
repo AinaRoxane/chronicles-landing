@@ -13,3 +13,9 @@
             }
         }
 
+        /* Shared page shell of the new design (header, home, footer). */
+        .wrap {
+            width: min(var(--max, 1240px), calc(100% - var(--edge, clamp(22px, 6vw, 92px)) - var(--edge, clamp(22px, 6vw, 92px))));
+            margin: auto;
+        }
+

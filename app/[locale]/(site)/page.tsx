@@ -1,22 +1,24 @@
+/* eslint-disable @next/next/no-img-element -- Static marketing assets sized by
+   CSS; heavy images are pre-converted to WebP in public/images/home. */
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
-import { loginUrl } from "@/lib/routes";
-import { CtaBand } from "@/components/sections/cta-band";
-import { MetricsBand } from "@/components/sections/metrics-band";
+import { exploreUrl } from "@/lib/routes";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import {
-  BookIcon,
-  GlobeIcon,
-  HeartIcon,
-  LayersIcon,
-  LinkIcon,
-  MessageIcon,
-  PenIcon,
-  SparkleIcon,
+  GenreActionIcon,
+  GenreComedyIcon,
+  GenreDramaIcon,
+  GenreFantasyIcon,
+  GenreHistoryIcon,
+  GenreHorrorIcon,
+  GenreRomanceIcon,
+  GenreSciFiIcon,
+  GenreSliceOfLifeIcon,
+  GenreThrillerIcon,
 } from "@/components/ui/icons";
-import { TypingWord } from "@/components/ui/typing-word";
 import "@/styles/pages/home.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,320 +31,449 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+const GENRES = [
+  { key: 1, Icon: GenreFantasyIcon },
+  { key: 2, Icon: GenreRomanceIcon },
+  { key: 3, Icon: GenreSliceOfLifeIcon },
+  { key: 4, Icon: GenreThrillerIcon },
+  { key: 5, Icon: GenreActionIcon },
+  { key: 6, Icon: GenreDramaIcon },
+  { key: 7, Icon: GenreSciFiIcon },
+  { key: 8, Icon: GenreHistoryIcon },
+  { key: 9, Icon: GenreComedyIcon },
+  { key: 10, Icon: GenreHorrorIcon },
+] as const;
+
+const ITEMS = [1, 2, 3, 4] as const;
+const POINTS = [1, 2, 3] as const;
+const REVEAL_DELAYS = ["", " delay-1", " delay-2"] as const;
+const TRUST_DELAYS = ["", " delay-1", " delay-2", " delay-3"] as const;
+
 export default async function HomePage() {
   const t = await getTranslations("Home");
   const locale = await getLocale();
 
-  const highlight = (chunks: ReactNode) => (
-    <span className="highlight">{chunks}</span>
-  );
+  const em = (chunks: ReactNode) => <em>{chunks}</em>;
+  const explore = exploreUrl(locale);
 
   return (
-    <>
+    <div className="home-page">
       {/* ===== HERO ===== */}
-      <section id="home" className="hero">
-        <span className="hero__sparkle hero__sparkle--1" aria-hidden="true">
-          <SparkleIcon />
-        </span>
-        <span className="hero__sparkle hero__sparkle--2" aria-hidden="true">
-          <SparkleIcon />
-        </span>
-        <span className="hero__sparkle hero__sparkle--3" aria-hidden="true">
-          <SparkleIcon />
-        </span>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <h1 id="hero-title">{t.rich("heroTitle", { em })}</h1>
+            <p className="hero-lead">{t("heroLead")}</p>
+            <div className="hero-actions">
+              <a className="button" href={explore}>
+                {t("heroExplore")}{" "}
+                <span className="arrow" aria-hidden="true" />
+              </a>
+              <Link className="button secondary" href="/creators">
+                {t("heroCreator")}{" "}
+                <span className="arrow" aria-hidden="true" />
+              </Link>
+            </div>
+            <p className="hero-values">
+              <span>{t("heroValue1")}</span>
+              <span>{t("heroValue2")}</span>
+              <span>{t("heroValue3")}</span>
+              <span>{t("heroValue4")}</span>
+            </p>
+          </div>
+          <div className="hero-art">
+            <img
+              src="/images/home/hero-banner.png"
+              alt={t("heroImageAlt")}
+              width={1444}
+              height={1089}
+            />
+          </div>
+        </div>
+      </section>
 
-        <div className="container">
-          <h1 className="hero__title">
-            {t.rich("heroTitle", {
-              hl: highlight,
-              word: (chunks) => (
-                <TypingWord
-                  className="hero__typing"
-                  first={String(chunks)}
-                  second={t("heroWordAlt")}
-                />
-              ),
-            })}
-          </h1>
-          <p className="hero__subtitle">{t("heroSubtitle")}</p>
-          <div className="hero__actions">
-            <Link href="/creators" className="btn btn--primary">
-              {t("heroWrite")}
-            </Link>
-            <a href={loginUrl(locale)} className="btn btn--outline">
-              {t("heroRead")}
+      {/* ===== MANIFESTO ===== */}
+      <section className="manifesto">
+        <svg
+          className="manifesto-top-wave"
+          viewBox="0 0 1440 55"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 0h1440v27c-80 12-170 2-350-5s-330-13-530 7-370 20-560 0V0Z"
+            fill="#fff"
+          />
+        </svg>
+        <div className="wrap manifesto-inner">
+          <div className="reveal manifesto-side">
+            <span className="manifesto-index">{t("manifestoIndex")}</span>
+            <img
+              className="manifesto-boyband"
+              src="/images/home/boy-band.png"
+              alt={t("manifestoBoybandAlt")}
+              width={398}
+              height={660}
+            />
+          </div>
+          <div className="reveal delay-1">
+            <h2>{t.rich("manifestoTitle", { em })}</h2>
+            <p className="manifesto-note">{t("manifestoNote")}</p>
+          </div>
+        </div>
+        <svg
+          className="manifesto-wave"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 35c220-20 360 20 580 8s360-30 560-10 260 18 300 7v30H0Z"
+            fill="#fff"
+          />
+        </svg>
+      </section>
+
+      {/* ===== GENRES ===== */}
+      <section className="section genres">
+        <div className="wrap">
+          <div className="section-top">
+            <div className="reveal">
+              <h2>{t.rich("genresTitle", { em })}</h2>
+            </div>
+            <p className="reveal delay-1">{t("genresLead")}</p>
+          </div>
+          <div className="genre-grid">
+            {GENRES.map(({ key, Icon }, index) => (
+              <article
+                className={`genre reveal${REVEAL_DELAYS[index % 3]}`}
+                key={key}
+              >
+                <Icon />
+                <h3>{t(`genre${key}Title`)}</h3>
+                <p>{t(`genre${key}Text`)}</p>
+              </article>
+            ))}
+          </div>
+          <div className="genre-footer reveal">
+            <p>{t("genresFooterText")}</p>
+            <a className="button secondary" href={explore}>
+              {t("genresFooterCta")}{" "}
+              <span className="arrow" aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* ===== METRICS — BD BAND ===== */}
-      <MetricsBand
-        items={[
-          {
-            icon: <GlobeIcon />,
-            value: t("metricsLanguagesValue"),
-            label: t("metricsLanguagesLabel"),
-          },
-          {
-            icon: <LayersIcon />,
-            value: t("metricsFormatsValue"),
-            label: t("metricsFormatsLabel"),
-          },
-          {
-            icon: <PenIcon />,
-            value: t("metricsHumanValue"),
-            label: t("metricsHumanLabel"),
-          },
-          {
-            icon: <BookIcon />,
-            value: t("metricsStoriesValue"),
-            label: t("metricsStoriesLabel"),
-          },
-        ]}
-      />
-
-      {/* ===== MISSION ===== */}
-      <section id="mission" className="mission">
-        <div className="container">
-          <div className="mission__header">
-            <span className="eyebrow">{t("missionEyebrow")}</span>
-          </div>
-
-          <div className="mission__row">
-            <div/>
-            <div className="mission__content">
-              <h2 className="mission__title">{t("missionTitle")}</h2>
-              <div className="mission__body">
-                <p>{t("missionBody1")}</p>
-                <p>{t("missionBody2")}</p>
-                <p>{t("missionBody3")}</p>
-              </div>
+      {/* ===== CREATOR INVITATION ===== */}
+      <section className="creator">
+        <img
+          className="creator-baobab"
+          src="/images/home/baobab.webp"
+          alt=""
+          aria-hidden="true"
+          width={1410}
+          height={2000}
+          loading="lazy"
+        />
+        <div className="wrap creator-grid">
+          <div className="reveal">
+            <h2>{t.rich("creatorTitle", { em })}</h2>
+            <p className="creator-intro">{t("creatorIntro")}</p>
+            <div className="creator-actions">
+              <Link className="button" href="/creators">
+                {t("creatorCtaPrimary")}{" "}
+                <span className="arrow" aria-hidden="true" />
+              </Link>
+              <Link
+                className="button secondary"
+                href="/legal/conditions-createurs"
+              >
+                {t("creatorCtaSecondary")}
+              </Link>
             </div>
           </div>
+          <div className="creator-list reveal delay-1">
+            {ITEMS.map((item) => (
+              <div className="creator-item" key={item}>
+                <b>*</b>
+                <div>
+                  <h3>{t(`creator${item}Title`)}</h3>
+                  <p>{t(`creator${item}Text`)}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
+        <svg
+          className="creator-wave"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 35c220-20 360 20 580 8s360-30 560-10 260 18 300 7v30H0Z"
+            fill="#eaf0ff"
+          />
+        </svg>
       </section>
 
       {/* ===== COMMUNITY ===== */}
-      <section id="communaute" className="community">
-        <div className="container">
-          <div className="community__badge-row">
-            <span className="eyebrow">{t("communityEyebrow")}</span>
+      <section className="section community">
+        <div className="wrap community-grid">
+          <div className="community-copy reveal">
+            <h2>{t.rich("communityTitle", { em })}</h2>
+            <p>{t("communityIntro")}</p>
+            <div className="community-list">
+              {ITEMS.map((item) => (
+                <div className="community-item" key={item}>
+                  <b>*</b>
+                  <div>
+                    <h3>{t(`community${item}Title`)}</h3>
+                    <p>{t(`community${item}Text`)}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="community-art reveal delay-1">
+            <img
+              src="/images/home/share-reading.webp"
+              alt={t("communityImageAlt")}
+              width={1055}
+              height={1491}
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <svg
+          className="community-wave"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 35c220-20 360 20 580 8s360-30 560-10 260 18 300 7v30H0Z"
+            fill="#fff"
+          />
+        </svg>
+      </section>
+
+      {/* ===== MISSION ===== */}
+      <section className="section mission">
+        <div className="wrap mission-inner">
+          <aside className="mission-side reveal">
+            <span className="big-mark">✳</span>
+            <p>
+              {t("missionConvictionLabel")}
+              <br />
+              {t("missionConvictionText")}
+            </p>
+          </aside>
+          <div className="mission-copy reveal delay-1">
+            <h2>{t.rich("missionTitle", { em })}</h2>
+            <p>{t("missionBody1")}</p>
+            <p>{t("missionBody2")}</p>
+            <p>{t("missionBody3")}</p>
+            <div className="language-line">
+              <span>{t("missionLanguagesLabel")}</span>
+              <b>{t("missionLanguage1")}</b>
+              <b>{t("missionLanguage2")}</b>
+              <b>{t("missionLanguage3")}</b>
+              <b>{t("missionLanguage4")}</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== STEPS ===== */}
+      <section className="section steps-section">
+        <svg
+          className="steps-top-wave"
+          viewBox="0 0 1440 58"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 0h1440v20c-120 22-270 30-450 14-175-15-285-10-450 10-180 22-330 14-540-10V0Z"
+            fill="#fff"
+          />
+        </svg>
+        <div className="wrap">
+          <div className="section-top">
+            <div className="reveal">
+              <h2>{t.rich("stepsTitle", { em })}</h2>
+            </div>
+            <p className="reveal delay-1">{t("stepsLead")}</p>
           </div>
 
-          <div className="community__row">
-            <div className="community__content">
-              <h2 className="community__title">
-                {t.rich("communityTitle", { hl: highlight })}
-              </h2>
-              <p className="community__intro">{t("communityIntro")}</p>
+          <div className="steps-rows">
+            {/* 01 — illustration left / content right */}
+            <article className="step-row reveal">
+              <div className="step-illustration">
+                <img
+                  src="/images/home/woman-reading.webp"
+                  alt={t("stepReadImageAlt")}
+                  width={1395}
+                  height={1127}
+                  loading="lazy"
+                />
+              </div>
+              <div className="step-content">
+                <div className="step-head">
+                  <div className="step-title">
+                    <h3>{t.rich("stepReadTitle", { em })}</h3>
+                  </div>
+                </div>
+                <div className="step-list">
+                  {POINTS.map((point) => (
+                    <div className="step-point" key={point}>
+                      <b>{`0${point}`}</b>
+                      <div>
+                        <strong>{t(`stepRead${point}Title`)}</strong>
+                        <p>{t(`stepRead${point}Text`)}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="step-actions">
+                  <a className="button secondary" href={explore}>
+                    {t("stepReadCta")}{" "}
+                    <span className="arrow" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </article>
 
-              <ul className="community__list">
-                <li className="community__item">
-                  <span className="community__item-title">
-                    {t("communityDiscoverTitle")}
-                  </span>
-                  {" : "}
-                  <span className="community__item-text">
-                    {t("communityDiscoverText")}
-                  </span>
-                </li>
+            {/* 02 — content left / illustration right (desktop) */}
+            <article className="step-row alt reveal delay-1">
+              <div className="step-content">
+                <div className="step-head">
+                  <div className="step-title">
+                    <h3>{t.rich("stepWriteTitle", { em })}</h3>
+                  </div>
+                </div>
+                <div className="step-list">
+                  {POINTS.map((point) => (
+                    <div className="step-point" key={point}>
+                      <b>{`0${point}`}</b>
+                      <div>
+                        <strong>{t(`stepWrite${point}Title`)}</strong>
+                        <p>{t(`stepWrite${point}Text`)}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="step-actions">
+                  <Link className="button" href="/creators">
+                    {t("stepWriteCta")}{" "}
+                    <span className="arrow" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <div className="step-illustration">
+                <img
+                  src="/images/home/people-writing.webp"
+                  alt={t("stepWriteImageAlt")}
+                  width={1515}
+                  height={1038}
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+        <svg
+          className="steps-wave"
+          viewBox="0 0 1440 76"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 40c210-24 370 18 590 8s370-32 570-12 240 22 280 10v30H0Z"
+            fill="#fff"
+          />
+        </svg>
+      </section>
 
-                <li className="community__item">
-                  <span className="community__item-title">
-                    {t("communityExchangeTitle")}
-                  </span>
-                  {" : "}
-                  <span className="community__item-text">
-                    {t("communityExchangeText")}
-                  </span>
-                </li>
-
-                <li className="community__item">
-                  <span className="community__item-title">
-                    {t("communityShareTitle")}
-                  </span>
-                  {" : "}
-                  <span className="community__item-text">
-                    {t("communityShareText")}
-                  </span>
-                </li>
-
-                <li className="community__item">
-                  <span className="community__item-title">
-                    {t("communityStayTitle")}
-                  </span>
-                  {" : "}
-                  <span className="community__item-text">
-                    {t("communityStayText")}
-                  </span>
-                </li>
-              </ul>
+      {/* ===== TRUST ===== */}
+      <section className="section trust">
+        <div className="wrap">
+          <div className="section-top">
+            <div className="reveal">
+              <h2>{t.rich("trustTitle", { em })}</h2>
             </div>
-
-            <div className="community__illustration" aria-hidden="true">
-              <article className="post-mock">
-                <header className="post-mock__head">
-                  <span className="post-mock__avatar">:)</span>
-                  <span className="post-mock__meta">
-                    <span className="post-mock__name" />
-                    <span className="post-mock__time" />
-                  </span>
-                </header>
-
-                <div className="post-mock__photo">
-                  <span className="post-mock__sparkle" aria-hidden="true">
-                    <SparkleIcon />
-                  </span>
-                  <svg
-                    className="post-mock__cloud post-mock__cloud--left"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-                  </svg>
-                  <svg
-                    className="post-mock__cloud post-mock__cloud--right"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-                  </svg>
-                </div>
-
-                <div className="post-mock__body">
-                  <span className="post-mock__line" />
-                  <span className="post-mock__line" />
-                  <span className="post-mock__line post-mock__line--short" />
-                </div>
-
-                <footer className="post-mock__actions">
-                  <span className="post-mock__action post-mock__action--active">
-                    <HeartIcon />
-                  </span>
-                  <span className="post-mock__action">
-                    <MessageIcon />
-                  </span>
-                  <span className="post-mock__action">
-                    <LinkIcon />
-                  </span>
-                </footer>
+            <p className="reveal delay-1">{t("trustLead")}</p>
+          </div>
+          <div className="trust-grid">
+            {ITEMS.map((item) => (
+              <article
+                className={`trust-item reveal${TRUST_DELAYS[item - 1]}`}
+                key={item}
+              >
+                <h3>{t(`trust${item}Title`)}</h3>
+                <p>{t(`trust${item}Text`)}</p>
               </article>
-
-              {/* pop-out hearts */}
-              
-              <span className="post-mock__heart post-mock__heart--2">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-              </span>
-              <span className="post-mock__heart post-mock__heart--3">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-              </span>
-              <span className="post-mock__heart post-mock__heart--6">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-              </span>
+            ))}
+          </div>
+          <div className="trust-foot reveal">
+            <p>{t("trustFoot")}</p>
+            <div className="trust-links">
+              <Link href="/legal/conditions-utilisation">
+                {t("trustLink1")}
+              </Link>
+              <Link href="/legal/droits-auteur">{t("trustLink2")}</Link>
+              <Link href="/legal/charte-contenu">{t("trustLink3")}</Link>
+              <Link href="/legal/confidentialite">{t("trustLink4")}</Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== HOW IT WORKS ===== */}
-      <section id="how" className="how">
-        <div className="how__inner">
-          <header className="how__header">
-            <h2 className="section-title">
-              {t.rich("howTitle", { hl: highlight })}
-            </h2>
-          </header>
-
-          <div className="how-cards">
-            <article className="how-card">
-              <header className="how-card__head">
-                <span className="how-card__icon" aria-hidden="true">
-                  <BookIcon />
-                </span>
-                <span className="how-card__badge">{t("readersGroup")}</span>
-              </header>
-
-              <ol className="how-steps">
-                <li className="how-step">
-                  <span className="how-step__num">1</span>
-                  <div>
-                    <h3 className="how-step__title">{t("reader1Title")}</h3>
-                    <p className="how-step__text">{t("reader1Text")}</p>
-                  </div>
-                </li>
-                <li className="how-step">
-                  <span className="how-step__num">2</span>
-                  <div>
-                    <h3 className="how-step__title">{t("reader2Title")}</h3>
-                    <p className="how-step__text">{t("reader2Text")}</p>
-                  </div>
-                </li>
-                <li className="how-step">
-                  <span className="how-step__num">3</span>
-                  <div>
-                    <h3 className="how-step__title">{t("reader3Title")}</h3>
-                    <p className="how-step__text">{t("reader3Text")}</p>
-                  </div>
-                </li>
-              </ol>
-            </article>
-
-            <article className="how-card">
-              <header className="how-card__head">
-                <span className="how-card__icon" aria-hidden="true">
-                  <PenIcon />
-                </span>
-                <span className="how-card__badge">{t("creatorsGroup")}</span>
-              </header>
-
-              <ol className="how-steps">
-                <li className="how-step">
-                  <span className="how-step__num">1</span>
-                  <div>
-                    <h3 className="how-step__title">{t("creator1Title")}</h3>
-                    <p className="how-step__text">{t("creator1Text")}</p>
-                  </div>
-                </li>
-                <li className="how-step">
-                  <span className="how-step__num">2</span>
-                  <div>
-                    <h3 className="how-step__title">{t("creator2Title")}</h3>
-                    <p className="how-step__text">
-                      {t.rich("creator2Text", {
-                        b: (chunks) => <strong>{chunks}</strong>,
-                        link: (chunks) => <Link href="/pricing">{chunks}</Link>,
-                      })}
-                    </p>
-                  </div>
-                </li>
-                <li className="how-step">
-                  <span className="how-step__num">3</span>
-                  <div>
-                    <h3 className="how-step__title">{t("creator3Title")}</h3>
-                    <p className="how-step__text">{t("creator3Text")}</p>
-                  </div>
-                </li>
-              </ol>
-            </article>
+      {/* ===== END CTA ===== */}
+      <section className="end">
+        <svg
+          className="end-top-wave"
+          viewBox="0 0 1440 55"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 0h1440v27c-80 12-170 2-350-5s-330-13-530 7-370 20-560 0V0Z"
+            fill="#fff"
+          />
+        </svg>
+        <div className="wrap end-inner">
+          <h2>{t("endTitle")}</h2>
+          <p>{t("endText")}</p>
+          <div className="end-actions">
+            <a className="button" href={explore}>
+              {t("endCtaPrimary")}{" "}
+              <span className="arrow" aria-hidden="true" />
+            </a>
+            <Link className="button secondary" href="/creators">
+              {t("endCtaSecondary")}{" "}
+              <span className="arrow" aria-hidden="true" />
+            </Link>
           </div>
         </div>
-
-        <p className="how__note">{t("howNote")}</p>
-
-        <CtaBand
-          headingLevel="h3"
-          title={t("ctaTitle")}
-          text={t("ctaText")}
-          button={t("ctaButton")}
-        />
+        <svg
+          className="end-wave"
+          viewBox="0 0 1440 55"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 30c190-20 350 8 560 0s330-22 530-7 270 17 350 5v27H0Z"
+            fill="#101522"
+          />
+        </svg>
       </section>
-    </>
+
+      <ScrollReveal />
+    </div>
   );
 }
+
+
+

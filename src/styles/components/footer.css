@@ -2,143 +2,114 @@
        FOOTER
        ============================================================ */
         .footer {
-            background: var(--gray-900);
-            color: #f8fafc;
-            padding: 3rem 0;
-            font-size: 0.9rem;
+            background: #101522;
+            color: #fff;
+            padding: 48px 0 24px;
+            font-family: var(--sans);
+            line-height: 1.55;
         }
 
-        .footer__inner {
-            padding: 0 1.25rem;
-        }
-
-        @media (min-width: 800px) {
-            .footer__inner {
-                padding: 0 2rem;
-            }
-        }
-
-        .footer__content {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-            padding-bottom: 3rem;
-        }
-
-        @media (min-width: 640px) {
-            .footer__content {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 2.75rem;
-            }
-        }
-
-        @media (min-width: 900px) {
-            .footer__content {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 2.75rem;
-            }
-        }
-
-        @media (min-width: 1100px) {
-            .footer__content {
-                grid-template-columns: 1.5fr repeat(4, 1fr);
-                gap: 2.5rem;
-            }
-        }
-
-        .footer__brand h3 {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--white);
+        .footer-main {
             display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            margin-bottom: 1rem;
+            justify-content: space-between;
+            gap: 45px;
+            align-items: start;
         }
 
-        .footer__badge {
-            background: var(--blue-600);
-            color: var(--white);
-            font-size: 0.6rem;
-            padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            font-weight: 700;
+        .footer-brand {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-brand-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font: 800 1.05rem var(--display);
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+
+        .beta-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: var(--blue);
+            color: #fff;
+            font: 800 0.56rem var(--sans);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-style: normal;
+            line-height: 1;
+        }
+
+        .footer-brand small {
+            display: block;
+            font: 700 0.54rem var(--sans);
             letter-spacing: 0.15em;
+            color: #8793aa;
+        }
+
+        .footer-desc {
+            max-width: 330px;
+            color: #aab5ca;
+            font-size: 0.77rem;
+            line-height: 1.75;
+            margin-top: 17px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: clamp(25px, 5vw, 70px);
+            flex-wrap: wrap;
+        }
+
+        .footer-col strong {
+            display: block;
+            font-size: 0.7rem;
+            margin-bottom: 12px;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
         }
 
-        .footer__brand p {
-            color: #94a3b8;
-            line-height: 1.65;
-            margin-bottom: 1.5rem;
-            max-width: 34ch;
-        }
-
-        .footer__socials {
-            display: flex;
-            gap: 0.6rem;
-        }
-
-        .footer__socials a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
+        .footer-col a {
+            display: block;
+            color: #aab5ca;
+            font-size: 0.72rem;
+            padding: 4px 0;
             text-decoration: none;
-            transition: all 0.15s;
         }
 
-        .footer__socials a:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--white);
+        .footer-col a:hover {
+            color: #fff;
         }
 
-        .footer__socials svg {
-            width: 16px;
-            height: 16px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .footer__col h4 {
-            font-size: 0.92rem;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            color: var(--white);
-            margin-bottom: 1.1rem;
-        }
-
-        .footer__col ul {
-            list-style: none;
+        .footer-bottom {
             display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid #30394c;
+            margin-top: 38px;
+            padding-top: 18px;
+            color: #8793aa;
+            font-size: 0.66rem;
         }
 
-        .footer__col a {
-            color: #f8fafc;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.15s;
-        }
+        @media (max-width: 650px) {
+            .footer-main {
+                flex-direction: column;
+            }
 
-        .footer__col a:hover {
-            color: var(--blue-600);
-        }
+            .footer-links {
+                gap: 28px;
+            }
 
-        .footer__bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 1.5rem 0 0;
-            text-align: center;
-            font-size: 0.78rem;
-            color: #94a3b8;
-            letter-spacing: 0.03em;
+            .footer-bottom {
+                flex-direction: column;
+            }
         }
-

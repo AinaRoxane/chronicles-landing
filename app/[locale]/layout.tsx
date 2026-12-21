@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DM_Sans, Manrope } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -8,6 +9,20 @@ import { SITE_KEYWORDS, SITE_NAME } from "@/lib/seo";
 import { RouteScroll } from "@/components/layout/route-scroll";
 import { StructuredData } from "@/components/seo/structured-data";
 import "../globals.css";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -70,7 +85,7 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${dmSans.variable} ${manrope.variable}`}>
       <body>
         <StructuredData />
         <NextIntlClientProvider>
