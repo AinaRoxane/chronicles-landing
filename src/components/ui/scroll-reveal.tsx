@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Scroll choreography for the new home page: reveals `.reveal` blocks when
+ * Scroll choreography for the new-design pages: reveals `.reveal` blocks when
  * they enter the viewport (same threshold/rootMargin as the prototype).
  * Elements are revealed once and then unobserved. Under reduced-motion the
  * CSS already shows everything, so we simply mark them as `in`.
@@ -11,7 +11,7 @@ import { useEffect } from "react";
 export function ScrollReveal() {
   useEffect(() => {
     const elements = Array.from(
-      document.querySelectorAll<HTMLElement>(".home-page .reveal"),
+      document.querySelectorAll<HTMLElement>(".reveal"),
     );
 
     if (elements.length === 0) return;

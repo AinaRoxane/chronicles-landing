@@ -31,4 +31,9 @@ export function feedbackMailto(): string {
   return `mailto:${siteConfig.feedbackEmail}?subject=${subject}`;
 }
 
+/** Plain contact mailto (creator signup requests, etc.). */
+export function contactMailto(): string {
+  return `mailto:${siteConfig.feedbackEmail}`;
+}
+
 export const socialLinks = siteConfig.socials;

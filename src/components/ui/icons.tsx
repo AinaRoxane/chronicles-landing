@@ -247,3 +247,131 @@ export function GenreHorrorIcon() {
     </svg>
   );
 }
+
+/* ============================================================
+   CREATORS PAGE ICONS
+   ============================================================ */
+
+export function TagIcon() {
+  return (
+    <svg
+      className="ico"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M20 12.5 12.5 20a2 2 0 0 1-2.8 0L4 14.3V4h10.3l5.7 5.7a2 2 0 0 1 0 2.8Z" />
+      <circle cx="8.5" cy="8.5" r="1.2" />
+    </svg>
+  );
+}
+
+export function PhoneIcon() {
+  return (
+    <svg
+      className="ico"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <rect x="7" y="3" width="10" height="18" rx="2.5" />
+      <path d="M10.5 18h3" />
+    </svg>
+  );
+}
+
+export function ShieldCheckIcon() {
+  return (
+    <svg
+      className="ico"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 3.5 5.5 6v5.5c0 3.8 2.6 6.7 6.5 8.9 3.9-2.2 6.5-5.1 6.5-8.9V6L12 3.5Z" />
+      <path d="m9.2 12 2 2 3.6-3.9" />
+    </svg>
+  );
+}
+
+export function ImagePictureIcon() {
+  return (
+    <svg
+      className="ico"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+      <circle cx="8.6" cy="10" r="1.3" />
+      <path d="m4.8 17.2 4.4-4.1 3.2 2.8 2.6-2.2 4.2 3.6" />
+    </svg>
+  );
+}
+
+export function DocumentLinesIcon() {
+  return (
+    <svg
+      className="ico"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
+      <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" />
+    </svg>
+  );
+}
+
+export function SingleUserIcon() {
+  return (
+    <svg
+      className="ico"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="3.2" />
+      <path d="M5 19.5c.7-3.4 3.3-5.6 7-5.6s6.3 2.2 7 5.6" />
+    </svg>
+  );
+}
+
+export function FacebookGlyphIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 21v-7h2.4l.4-2.9h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5v7h3Z" />
+    </svg>
+  );
+}
+
+export function TikTokGlyphIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.5 3c.4 2 1.6 3.4 3.5 3.7v2.6c-1.3.1-2.5-.2-3.6-.9v5.9c0 3.4-2.4 5.7-5.6 5.7A5.3 5.3 0 0 1 5.5 14c0-3 2.4-5.3 5.5-5.3.4 0 .8 0 1.2.1v2.7a2.7 2.7 0 0 0-1.2-.3 2.6 2.6 0 0 0 0 5.2c1.5 0 2.6-1.1 2.6-2.8V3h2.9Z" />
+    </svg>
+  );
+}
+
+export function EnvelopeIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="m4 8 8 5.5L20 8" />
+    </svg>
+  );
+}

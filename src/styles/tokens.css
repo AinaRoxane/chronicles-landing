@@ -47,6 +47,7 @@
        legacy root tokens used by the not-yet-redesigned pages)
        ============================================================ */
         .home-page,
+        .creators-page,
         .header,
         .footer {
             --blue: #1447e6;
@@ -67,6 +68,7 @@
         @media (max-width: 650px) {
 
             .home-page,
+            .creators-page,
             .header,
             .footer {
                 --edge: 20px;

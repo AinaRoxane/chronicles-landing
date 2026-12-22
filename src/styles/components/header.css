@@ -95,6 +95,14 @@
             transform: scaleX(1);
         }
 
+        .nav a[aria-current="page"] {
+            color: var(--blue);
+        }
+
+        .nav a[aria-current="page"]::after {
+            transform: scaleX(1);
+        }
+
         .nav-cta {
             display: inline-flex;
             align-items: center;
@@ -185,6 +193,10 @@
                 color: var(--ink);
                 border-bottom: 1px solid var(--line);
                 text-decoration: none;
+            }
+
+            .mobile-panel a[aria-current="page"] {
+                color: var(--blue);
             }
 
             .mobile-panel a.mobile-cta {
